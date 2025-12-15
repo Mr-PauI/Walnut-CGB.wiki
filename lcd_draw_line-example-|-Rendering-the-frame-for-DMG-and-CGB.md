@@ -1,39 +1,39 @@
 The drawing function is a little different than a standard Peanut-GB implementation. In order to render to an existing framebuffer for the gameboy color, 12 colour gameboy modes AND 4 colour modes the follow logic can be used(or whatever portion you decide to use in your implementation). This is a sample implementation for handling all possible colour output modes:
   
 
-`_#define DEST_H 144_  
-_uint16_t fb565[DEST_H][160]; // Example framebuffer_  
-_bool USING_4_COLORS; // if you have a 12-colour palette for this game you would set this to true_  
-_uint16_t *CURRENT_PALETTE_RGB565; // points to the desired 4 or 12 colour palette_  
+`#define DEST_H 144`  
+`uint16_t fb565[DEST_H][160]; // Example framebuffer`  
+`bool USING_4_COLORS; // if you have a 12-colour palette for this game you would set this to true`  
+`uint16_t *CURRENT_PALETTE_RGB565; // points to the desired 4 or 12 colour palette`  
  
-_/**_  
- _* Draws scanline into framebuffer._  
- _*/_  
-_void lcd_draw_line(struct gb_s *gb, const uint8_t pixels[160],_  
-                   _const uint_fast8_t line) {_  
-  _struct priv_t *priv = (priv_t *)gb->direct.priv; // if your frame buffer is in the priv structure you can access it like this(optional)_  
-  _int yplot=line * DEST_H / LCD_HEIGHT; // (optional) this is our scaling calculation, done once per horizontal line._  
-                                        _// Skipping non-visible lines provides a small boost. LCD_HEIGHT is defined in walnut-cgb.h_  
-	_if (gb->cgb.cgbMode)_  
-	_{_'  
-`		_for (unsigned int x = 0; x < LCD_WIDTH; x++)_`  
-`		_{_`  
-`                   _fb565[yplot][x] = gb->cgb.fixPalette[pixels[x]]; // change to one time conersion of palettes_`  
-		_}_  
-	_}_  
-	_else if (USING_4_COLORS)_  
-  _{ // Using a 4 colour palette_  
-    _for (unsigned int x = 0; x < LCD_WIDTH; x++)_  
-      _fb565[yplot][x]=CURRENT_PALETTE_RGB565[ (pixels[x])&3] ; // A 4-element uint16_t array_  
-  _}_  
-  _else_  
-  _{ // Using 12-colour palette_  
-    _for (unsigned int x = 0; x < LCD_WIDTH; x++)_  
-    _{       _  
-      _fb565[yplot][x]=CURRENT_PALETTE_RGB565[ ((pixels[x]&18)>>1) | (pixels[x]&3) ]; // A 12-element uint16_t array_  
-    _}_  
-  _}_  
-_}_  
+`/**`  
+ `* Draws scanline into framebuffer.`  
+ `*/`  
+`void lcd_draw_line(struct gb_s *gb, const uint8_t pixels[160],`  
+`                   const uint_fast8_t line) {`  
+`  struct priv_t *priv = (priv_t *)gb->direct.priv; // if your frame buffer is in the priv structure you can access it like this(optional)`  
+`  int yplot=line * DEST_H / LCD_HEIGHT; // (optional) this is our scaling calculation, done once per horizontal line.`  
+`                                        // Skipping non-visible lines provides a small boost. LCD_HEIGHT is defined in walnut-cgb.h`  
+`	if (gb->cgb.cgbMode)`  
+`	{'  
+`		for (unsigned int x = 0; x < LCD_WIDTH; x++)`  
+`		{`  
+`                   fb565[yplot][x] = gb->cgb.fixPalette[pixels[x]]; // change to one time conersion of palettes`  
+`		}`  
+`	}`  
+`	else if (USING_4_COLORS)`  
+`  { // Using a 4 colour palette`  
+`    for (unsigned int x = 0; x < LCD_WIDTH; x++)`  
+`      fb565[yplot][x]=CURRENT_PALETTE_RGB565[ (pixels[x])&3] ; // A 4-element uint16_t array`  
+`  }`  
+`  else`  
+`  { // Using 12-colour palette`  
+`    for (unsigned int x = 0; x < LCD_WIDTH; x++)`  
+`    {       `  
+`      fb565[yplot][x]=CURRENT_PALETTE_RGB565[ ((pixels[x]&18)>>1) | (pixels[x]&3) ]; // A 12-element uint16_t array`  
+`    }`  
+`  }`  
+`}`  
   
 with this function defined you can attach it to the walnut_gb instance with the following function:  
   
