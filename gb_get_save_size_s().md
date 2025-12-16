@@ -1,0 +1,3 @@
+`int gb_get_save_size_s(struct gb_s *gb, size_t *ram_size)`
+
+This function returns the save size(in bytes) of the game being played. This function returns 0 if the game does not use any save data. Use this after loading a rom to determine cartridge sram requirements for gb_cart_ram_read() and gb_cart_ram_write(). Saving/loading this memory to storage media allows in-game save functions to work as expected.
