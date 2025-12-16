@@ -8,7 +8,7 @@ enum gb_init_error_e gb_init(struct gb_s *gb,
 			     void (*gb_error)(struct gb_s*, const enum gb_error_e, const uint16_t),
 			     void *priv)
 ```
-This function initializes a walnut-gb instance in the gb_s structure. The follow functions must be passed as arguments to this function:  
+This function initializes a walnut-gb instance in the gb_s structure. The following functions mist be define and passed to gb_init():  
 
 gb_rom_read         : 8-bit rom read function  
 gb_rom_read_16bit   : 16-bit rom read function  
