@@ -21,4 +21,36 @@ in addition a pointer to a private data structure(*priv) can be used for any add
 
 Internally this function will also call gb_reset() setting the system up for rom execution if no bootrom is used. gb_set_bootrom() can be called AFTER gb_init, but after setting a new bootrom gb_reset() should be called again.
 
-To setup LCD output a lcd_draw_line function must be defined and passed to gb_init_lcd().
+To setup LCD output a [lcd_draw_line](https://github.com/Mr-PauI/Walnut-CGB/wiki/lcd_draw_line-example-%7C-Rendering-the-frame-for-DMG-and-CGB) function must be defined and passed to gb_init_lcd().
+
+Below is a sample of initializing walnut-cgb
+
+```
+    // Initialize GameBoy emulation context.
+    static struct gb_s gb;
+    static struct priv_t priv; 
+
+    gb.direct.interlace = 0;  // This can be toggled at any-time
+
+    // Load the ROM file, via paging, xip, dram or psram - whatever your implementation demands at this point 
+    // Cartridge SRAM can be loaded at this point or after the init to facilitate regular save functions.
+
+
+    ret = gb_init(&gb, &gb_rom_read_external_, &gb_rom_read16_internal_, &gb_rom_read32_internal_, &gb_cart_ram_read, &gb_cart_ram_write, &gb_error, &priv);
+    if (ret != GB_INIT_NO_ERROR) {
+      // error reporting
+      switch (ret)
+      {
+        case GB_INIT_INVALID_CHECKSUM:
+          printf("GB_INIT chksum!!!\n");
+          break;
+        case GB_INIT_CARTRIDGE_UNSUPPORTED:
+          printf("GB_INIT unsupported cart\n");
+          break;    
+        default:
+          printf("GB_INIT error!!!\n");
+      }
+    }
+
+    gb_init_lcd(&gb, &lcd_draw_line);  // Presumably we would want some visual output, we set the callback function here
+```
