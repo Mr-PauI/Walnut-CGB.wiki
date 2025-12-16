@@ -33,6 +33,6 @@ void lcd_draw_line(struct gb_s *gb, const uint8_t pixels[160],
 }  
 ```  
   
-with this function defined you can attach it to the walnut_gb instance with the following function:  
+with this function defined you can attach it to the walnut_gb instance with the following:  
   
 `gb_init_lcd(&gb, &lcd_draw_line); // gb= gb_s structure for a given instance`
