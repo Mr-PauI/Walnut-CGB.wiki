@@ -1,6 +1,6 @@
 `void gb_reset(struct gb_s *gb)`
 
-Resets the context, and initialises startup values for a DMG or CGB console. This must be called after gb_set_bootrom() (if in use)
+Resets the context, and initialises startup values for a DMG or CGB console. This must be called after [gb_set_bootrom()](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_set_bootrom()) (if in use)
 
 Example usage:
 ```
