@@ -2,7 +2,7 @@ This function isn't defined by walnut-gb. Each implementation must provide this 
 
 ```
 uint8_t* rom_data; // for this example a pointer to rom_data in ram, flash or psram data
-uint8_t gb_rom_read_external_(struct gb_s *gb, const uint_fast32_t addr)
+uint8_t gb_rom_read(struct gb_s *gb, const uint_fast32_t addr)
 {
     return rom_data[addr];
 }
