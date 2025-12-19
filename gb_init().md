@@ -29,6 +29,7 @@ Below is a sample of initializing walnut-cgb
     // Initialize GameBoy emulation context.
     static struct gb_s gb;
     static struct priv_t priv; 
+    enum gb_init_error_e ret;
 
     gb.direct.interlace = 0;  // This can be toggled at any-time
 
