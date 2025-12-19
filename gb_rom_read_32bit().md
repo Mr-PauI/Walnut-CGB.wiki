@@ -25,6 +25,7 @@ an ISO C version can be written as follows:
 uint8_t* rom_data; // for this example a pointer to rom_data in ram
 uint32_t gb_rom_read_32bit(struct gb_s *gb, uint_fast32_t addr)
 {
+    /* ISO C version below, above may require -fno-strict-aliasing */
     const uint8_t *src = &rom_data[addr];
     uint32_t val;
     memcpy(&val, src, sizeof(val));
@@ -38,7 +39,7 @@ on platforms without any alignment performance or correctness concerns this coul
 uint8_t* rom_data; // for this example a pointer to rom_data in ram, flash or psram data
 uint32_t gb_rom_read_32bit(struct gb_s *gb, uint_fast32_t addr)
 {
-    return *(const uint32_t *)&rom_data[addr];
+    return *(const uint32_t *)&rom_data[addr]; // may require -fno-strict-aliasing
 }
 ```
 
