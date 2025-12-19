@@ -16,7 +16,7 @@ uint16_t gb_rom_read_16bit(struct gb_s *gb,const uint_fast32_t addr) {
 An ISO C Version of this can also be written as follows:
 
 ```
-uint8_t* rom_data; // for this example a pointer to rom_data in ram, flash or psram data
+uint8_t* rom_data; // for this example a pointer to rom_data in ram
 uint16_t gb_rom_read_16bit(struct gb_s *gb,const uint_fast32_t addr) {
   /* ISO C version below, above may require -fno-strict-aliasing */
       const uint8_t *src = &rom+data[addr];
