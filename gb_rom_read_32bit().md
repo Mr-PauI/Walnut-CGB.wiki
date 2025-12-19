@@ -20,6 +20,18 @@ uint32_t gb_rom_read_32bit(struct gb_s *gb, uint_fast32_t addr)
 }
 ```
 
+an ISO C version can be written as follows:
+```
+uint8_t* rom_data; // for this example a pointer to rom_data in ram
+uint32_t gb_rom_read_32bit(struct gb_s *gb, uint_fast32_t addr)
+{
+    const uint8_t *src = &rom_data[addr];
+    uint32_t val;
+    memcpy(&val, src, sizeof(val));
+    return val;
+}
+```
+
 on platforms without any alignment performance or correctness concerns this could be simplified to something like
 
 ```
