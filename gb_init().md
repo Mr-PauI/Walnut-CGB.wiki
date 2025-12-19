@@ -10,9 +10,9 @@ enum gb_init_error_e gb_init(struct gb_s *gb,
 ```
 This function initializes a walnut-gb instance in the gb_s structure. The following functions mist be define and passed to gb_init():  
 
-gb_rom_read         : 8-bit rom read function  
-gb_rom_read_16bit   : 16-bit rom read function  
-gb_rom_read_32bit   : 32-bit rom read function  
+[gb_rom_read](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_rom_read())         : 8-bit rom read function  
+[gb_rom_read_16bit](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_rom_read_16bit())   : 16-bit rom read function  
+[gb_rom_read_32bit](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_rom_read_32bit())   : 32-bit rom read function  
 gb_cart_ram_read    : 8-bit cartridge ram read function  
 gb_cart_ram_write   : 8-bit cartridge ram write function  
 gb_error            : Called when an error in emulation occurs  
