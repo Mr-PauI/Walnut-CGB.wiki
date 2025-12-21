@@ -1,4 +1,4 @@
-This function isn't defined by walnut-gb. Each implementation must provide this function to [gb_init()](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_init()). The precise name of the function doesn't matter of course, but for consistency in this example the same name as the internal function pointer is used. May require -fno-strict-aliasing on some platforms
+This function isn't defined by walnut-cgb. Each implementation must provide this function to [gb_init()](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_init()). The precise name of the function doesn't matter of course, but for consistency in this example the same name as the internal function pointer is used. May require -fno-strict-aliasing on some platforms
 
 ```
 uint8_t* rom_data; // for this example a pointer to rom_data in ram, flash or psram data
