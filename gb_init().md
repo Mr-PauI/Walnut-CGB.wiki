@@ -19,7 +19,7 @@ gb_error            : Called when an error in emulation occurs
 
 in addition a pointer to a private data structure(*priv) can be used for any additional data that you might want to pass to any of the above functions through the gb_s structure. It's usage is implementation specific, left to the programmer to decide how/if they want to use it. One common thing passed in that structure would be a pointer to the frame buffer if not global, or a pointer to the ROM data or cartridge RAM. If not in use this can be set to null.
 
-Internally this function will also call gb_reset() setting the system up for rom execution if no bootrom is used. [gb_set_bootrom()](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_set_bootrom()) can be called AFTER gb_init, but after setting a new bootrom gb_reset() should be called again.
+Internally this function will also call gb_reset() setting the system up for rom execution if no bootrom is used. [gb_set_bootrom()](https://github.com/Mr-PauI/Walnut-CGB/wiki/gb_set_bootrom()) can be called AFTER gb_init, but after setting a bootrom gb_reset() must be called again.
 
 To setup LCD output a [lcd_draw_line](https://github.com/Mr-PauI/Walnut-CGB/wiki/lcd_draw_line-example-%7C-Rendering-the-frame-for-DMG-and-CGB) function must be defined and passed to gb_init_lcd().
 
