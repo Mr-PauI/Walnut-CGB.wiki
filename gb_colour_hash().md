@@ -9,7 +9,6 @@ You can use this function to perform automatic palette selections, as can be see
 ```
 uint16_t selected_palette[12];
 uint8_t game_checksum = gb_colour_hash(gb);
-const size_t palette_bytes = 3 * 4 * sizeof(uint16_t);
 switch(game_checksum)
 {
 	/* Balloon Kid and Tetris Blast */
@@ -22,7 +21,7 @@ switch(game_checksum)
 			{ 0x7FFF, 0x7E60, 0x7C00, 0x0000 }, /* OBJ1 */
 			{ 0x7FFF, 0x7E60, 0x7C00, 0x0000 }  /* BG */
 		};
-		memcpy(selected_palette, palette, palette_bytes);
+		memcpy(selected_palette, palette, sizeof(selected_palette));
 		break;
 	}
 	default:
