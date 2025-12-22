@@ -8,7 +8,8 @@ You can use this function to perform automatic palette selections, as can be see
 
 ```
 uint16_t selected_palette[12];
-uint8_t game_checksum = gb_colour_hash(struct gb_s *gb);
+uint8_t game_checksum = gb_colour_hash(gb);
+const size_t palette_bytes = 3 * 4 * sizeof(uint16_t);
 switch(game_checksum)
 {
 	/* Balloon Kid and Tetris Blast */
