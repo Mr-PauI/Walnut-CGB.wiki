@@ -38,3 +38,6 @@ switch(game_checksum)
 	    }
 }
 ```
+
+Super Gameboy Palettes in a indexed 24-bit rgb888 formats can be found in [extras/sgb.h](https://github.com/Mr-PauI/Walnut-CGB/blob/master/extras/sgb.h)
+Gameboy Color Palettes in a indexed 24-bti rgb888 format can be found in [extras/cgb.h](https://github.com/Mr-PauI/Walnut-CGB/blob/master/extras/sgb.h)
