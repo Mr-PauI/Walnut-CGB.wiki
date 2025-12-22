@@ -1,4 +1,4 @@
-This is the largest architectural change between Peanut-GB and Walnut-CGB. The CPU dispatch model has been altered to prefetch the next opcode/operand, reducing memory map decoding and memory bandwidth if using an MCU that can make use of 16-bit bit flash or psram memory(must be aligned on esp32 but it supports both 16 and 32bit flash memory memory reads).
+This is the largest architectural change between Peanut-GB and Walnut-CGB. The CPU dispatch model has been altered to prefetch the next opcode/operand, reducing memory map decoding and memory bandwidth if using an MCU that can make use of 16-bit bit flash or psram memory(must be aligned on esp32 but it supports both 16 and 32bit flash memory reads).
 
 The following diagram is a simplified high-level overview of how the dual-fetch chained execution model works.
 
