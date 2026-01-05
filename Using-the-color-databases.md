@@ -1,6 +1,6 @@
-The sgb.h file contains 32-bit rgb888 approximations of official and community sourced Super Gameboy palettes as well as a structure to ease the process of mapping individual titles to their various palettes. The cgb.h file similarly contains 32-bit rgb888 approximations of official Gameboy Color palettes. Mapping of the various color databases is the same logic, so the super game boy case will be covered here.
+The sgb.h file contains 32-bit rgb888 approximations of official and community sourced Super Gameboy palettes as well as [a structure](https://github.com/Mr-PauI/Walnut-CGB/wiki/Using-the-color-databases#mapping-structure) to ease the process of mapping individual titles to their various palettes. The cgb.h file similarly contains 32-bit rgb888 approximations of official Gameboy Color palettes. Mapping of the various color databases is the same logic, so the super game boy case will be covered here.
 
-Below is an example of two helper functions that can be used to convert/copy the palettes to a 12 index palette array in a potential native color format:
+Below is an example of helper functions that can be used to convert/copy the palettes to a 12 index palette array in a potential native color format:
 # RGB565 Example
 ```
 // Used for converting sgb.h palettes 
