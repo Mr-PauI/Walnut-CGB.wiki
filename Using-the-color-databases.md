@@ -18,20 +18,6 @@ static inline uint16_t rgb888_to_rgb565(uint32_t rgb)
     return (r5 << 11) | (g6 << 5) | b5;
 }
 
-static inline uint16_t rgb888_to_rgb555(uint32_t rgb)
-{
-	uint8_t r8 = (rgb >> 16) & 0xFF;
-	uint8_t g8 = (rgb >> 8) & 0xFF;
-	uint8_t b8 = (rgb >> 0) & 0xFF;
-
-	// Scale 8-bit to 5-bit with rounding
-	uint16_t r5 = (r8 * 31 + 127) / 255;
-	uint16_t g5 = (g8 * 31 + 127) / 255;
-	uint16_t b5 = (b8 * 31 + 127) / 255;
-
-	return (r5 << 10) | (g5 << 5) | b5;
-}
-
 /**
  * Converts the SGB palette at a given index to rgb555 and
  * copies to the dst array
@@ -39,7 +25,7 @@ static inline uint16_t rgb888_to_rgb555(uint32_t rgb)
  */
 void sgb_palette_to_rgb565(
 	uint32_t palette_index,
-	uint16_t* dst_rgb555
+	uint16_t* dst_rgb565
 )
 {
 	const uint32_t* src =
@@ -47,7 +33,7 @@ void sgb_palette_to_rgb565(
 
 	for (unsigned i = 0; i < 12; i++)
 	{
-		dst_rgb555[i] = rgb888_to_rgb565(src[i]);
+		dst_rgb565[i] = rgb888_to_rgb565(src[i]);
 	}
 }
 ```
