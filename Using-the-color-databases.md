@@ -19,9 +19,8 @@ static inline uint16_t rgb888_to_rgb565(uint32_t rgb)
 }
 
 /**
- * Converts the SGB palette at a given index to rgb555 and
+ * Converts the SGB palette at a given index to rgb565 and
  * copies to the dst array
- * TODO: Not all checksums are programmed in yet because I'm lazy.
  */
 void sgb_palette_to_rgb565(
 	uint32_t palette_index,
@@ -58,7 +57,6 @@ static inline uint16_t rgb888_to_rgb555(uint32_t rgb)
 /**
  * Converts the SGB palette at a given index to rgb555 and
  * copies to the dst array
- * TODO: Not all checksums are programmed in yet because I'm lazy.
  */
 void sgb_palette_to_rgb555(
 	uint32_t palette_index,
